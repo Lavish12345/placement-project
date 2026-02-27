@@ -1,0 +1,55 @@
+{
+  "name": "crisisgraph-pro",
+  "version": "1.0.0",
+  "description": "Advanced Algorithm Simulation Engine - DSA mastery showcase project",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "dev": "npx serve . --listen 3000 --spa"
+  },
+  "keywords": [
+    "data-structures",
+    "algorithms",
+    "graph-algorithms",
+    "bfs",
+    "dfs",
+    "dijkstra",
+    "astar",
+    "visualization",
+    "interactive-learning",
+    "algorithm-animation"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/crisisgraph-pro"
+  },
+  "technologies": {
+    "language": "JavaScript ES6",
+    "rendering": "HTML5 Canvas",
+    "styling": "CSS3",
+    "architecture": "Event-driven, Module-based",
+    "dependencies": "Zero external dependencies"
+  },
+  "core-features": [
+    "5 custom data structures from scratch",
+    "4 graph algorithms with full tracing",
+    "Step-by-step execution engine",
+    "Real-time metrics and performance analysis",
+    "3 crisis simulation modules",
+    "Professional dark-theme UI",
+    "Algorithm comparison mode",
+    "Performance scaling tests"
+  ],
+  "complexity-analysis": {
+    "total-algorithms": 4,
+    "total-data-structures": 5,
+    "total-operations": 200000,
+    "visualization-fps": 60,
+    "max-nodes": 1000,
+    "max-edges": 5000
+  }
+}

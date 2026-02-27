@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrisisGraph Pro - Advanced Algorithm Simulation Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>🌍 CrisisGraph Pro</h1>
+                <p class="subtitle">Advanced Algorithm Simulation Engine</p>
+            </div>
+            <div class="header-controls">
+                <select id="scenario-select" class="scenario-select">
+                    <option value="">Select Scenario...</option>
+                    <option value="custom">Custom Graph</option>
+                    <option value="virus">Virus Spread</option>
+                    <option value="routing">Emergency Routing</option>
+                    <option value="power-grid">Power Grid Failure</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-container">
+            <!-- Canvas and Controls -->
+            <div class="workspace">
+                <!-- Graph Viewer -->
+                <div class="viewer-section">
+                    <div class="viewer-header">
+                        <h2>Graph Visualization</h2>
+                        <div class="viewer-tools">
+                            <button id="btn-reset-view" class="tool-btn" title="Reset View">↺</button>
+                            <button id="btn-export" class="tool-btn" title="Export as Image">⬇️</button>
+                        </div>
+                    </div>
+                    <canvas id="canvas" width="1000" height="600"></canvas>
+                </div>
+
+                <!-- Right Sidebar -->
+                <aside class="sidebar">
+                    <!-- Algorithm Selection -->
+                    <div class="sidebar-section">
+                        <h3>Algorithm</h3>
+                        <select id="algorithm-select" class="select-box">
+                            <option value="">Select Algorithm...</option>
+                            <option value="bfs">Breadth-First Search</option>
+                            <option value="dfs-iter">DFS (Iterative)</option>
+                            <option value="dfs-rec">DFS (Recursive)</option>
+                            <option value="dijkstra">Dijkstra</option>
+                            <option value="astar">A* Search</option>
+                        </select>
+                    </div>
+
+                    <!-- Node Selection -->
+                    <div class="sidebar-section">
+                        <h3>Source Node</h3>
+                        <input type="text" id="source-node" class="input-box" placeholder="Enter node ID">
+                        <button id="btn-set-source" class="btn btn-small">Set Source</button>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Target Node</h3>
+                        <input type="text" id="target-node" class="input-box" placeholder="Enter node ID">
+                        <button id="btn-set-target" class="btn btn-small">Set Target</button>
+                    </div>
+
+                    <!-- Graph Builder -->
+                    <div class="sidebar-section">
+                        <h3>Graph Builder</h3>
+                        <button id="btn-add-node" class="btn btn-small">+ Add Node</button>
+                        <button id="btn-add-edge-trigger" class="btn btn-small">+ Add Edge</button>
+                        <button id="btn-clear-graph" class="btn btn-small btn-danger">Clear Graph</button>
+                        <div class="graph-presets">
+                            <button id="btn-sample-small" class="btn btn-small btn-secondary">Small Graph</button>
+                            <button id="btn-sample-medium" class="btn btn-small btn-secondary">Medium Graph</button>
+                            <button id="btn-sample-large" class="btn btn-small btn-secondary">Large Graph</button>
+                        </div>
+                    </div>
+
+                    <!-- Execution -->
+                    <div class="sidebar-section">
+                        <h3>Execution</h3>
+                        <button id="btn-execute" class="btn btn-primary btn-block">Execute Algorithm</button>
+                    </div>
+
+                    <!-- Comparison Mode -->
+                    <div class="sidebar-section">
+                        <h3>Compare</h3>
+                        <button id="btn-compare" class="btn btn-small btn-block">Compare Algorithms</button>
+                    </div>
+
+                    <!-- Performance Test -->
+                    <div class="sidebar-section">
+                        <h3>Performance Test</h3>
+                        <input type="number" id="test-nodes" class="input-box" placeholder="Max nodes" value="100" min="10" max="1000">
+                        <button id="btn-performance-test" class="btn btn-small btn-block">Run Test</button>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Bottom Panel -->
+            <div class="bottom-panel">
+                <!-- Playback Controls -->
+                <div id="playback-container"></div>
+
+                <!-- Dashboard -->
+                <div id="dashboard-container"></div>
+            </div>
+        </main>
+
+        <!-- Modal for Graph Input -->
+        <div id="modal-add-node" class="modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <h2>Add Node</h2>
+                <input type="text" id="modal-node-id" class="input-box" placeholder="Node ID">
+                <button id="modal-btn-add" class="btn btn-primary">Add</button>
+            </div>
+        </div>
+
+        <!-- Modal for Edge Input -->
+        <div id="modal-add-edge" class="modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <h2>Add Edge</h2>
+                <input type="text" id="modal-from" class="input-box" placeholder="From Node">
+                <input type="text" id="modal-to" class="input-box" placeholder="To Node">
+                <input type="number" id="modal-weight" class="input-box" placeholder="Weight" value="1" min="1">
+                <button id="modal-btn-add-edge" class="btn btn-primary">Add Edge</button>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <footer class="status-bar">
+            <span id="status-message">Ready</span>
+        </footer>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
